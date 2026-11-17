@@ -24,6 +24,14 @@ export const COURSES: CourseManifest[] = [
     color: '#0f8a6a',
     load: () => import('../courses/ia174'),
   },
+  {
+    id: 'pv181',
+    code: 'PV181',
+    title: 'Practical Security & Applied Cryptography',
+    description: 'Crypto libraries in C (OpenSSL 3, libsodium, libgcrypt): RNG, hash, HMAC, PBKDF, symmetric and authenticated encryption, BIO, TLS, keys.',
+    color: '#b5541c',
+    load: () => import('../courses/pv181'),
+  },
 ];
 
 export const findCourse = (id: string) => COURSES.find((c) => c.id === id);
