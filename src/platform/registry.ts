@@ -32,6 +32,14 @@ export const COURSES: CourseManifest[] = [
     color: '#b5541c',
     load: () => import('../courses/pv181'),
   },
+  {
+    id: 'pv079',
+    code: 'PV079',
+    title: 'Applied Cryptography',
+    description: 'RNGs, ciphers and modes, hashes/MAC/AEAD, RSA/ECC, protocols and PKI, side channels, cryptanalysis, HSMs, smartcards, sensor networks — exam prep with printable open-book notes.',
+    color: '#7a3db8',
+    load: () => import('../courses/pv079'),
+  },
 ];
 
 export const findCourse = (id: string) => COURSES.find((c) => c.id === id);

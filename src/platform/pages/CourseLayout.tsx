@@ -16,6 +16,7 @@ const NAV = [
   { to: 'mock', label: 'Mock exam', icon: '⏱' },
   { to: 'exercises', label: 'Exercises', icon: '✍' },
   { to: 'formulas', label: 'Formula sheet', icon: 'ƒ' },
+  { to: 'notes', label: 'Exam notes', icon: '🖨', needsNotes: true },
   { to: 'playground', label: 'Playground', icon: '◈' },
   { to: 'progress', label: 'Progress', icon: '▤' },
 ];
@@ -74,7 +75,7 @@ function Shell({ course }: { course: Course }) {
         <div className="sidebar-title">
           {course.code} · {course.title}
         </div>
-        {NAV.map((n) => (
+        {NAV.filter((n) => !n.needsNotes || course.topics.some((t) => t.notes)).map((n) => (
           <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             <span className="nav-icon">{n.icon}</span>
             {n.label}

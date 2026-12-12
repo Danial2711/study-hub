@@ -2,12 +2,12 @@
 
 An interactive, multi-course study platform: lessons with formula explanations and
 interactive diagrams, spaced-repetition flashcards, practice quizzes, timed mock exams,
-exercises with worked solutions, a printable formula sheet and progress tracking.
+exercises with worked solutions, a printable formula sheet, printable exam notes and progress tracking.
 Works offline (PWA) and syncs progress between devices with a sync code.
 
 **Live:** https://study-hub.infosec-muni-studyhub.workers.dev
 
-Courses (both FI MUNI):
+Courses (all FI MUNI), for example:
 
 - **IV111 Probability in Computer Science** — 13 lectures, 182 flashcards, 93 explained formulas,
   113 quiz questions + 17 random question generators, 91 exercises with worked solutions and 16 interactive
@@ -23,6 +23,12 @@ Courses (both FI MUNI):
   Diffie–Hellman with MITM, baby-step giant-step, elliptic curves over ℝ and 𝔽ₚ,
   Schnorr nonce reuse, zero-knowledge identification. The mock exam reproduces the real exam
   structure (penalised MCQs + four open questions, 120 points, grade estimate).
+- **PV079 Applied Cryptography**: 13 lessons (RNGs, block/stream ciphers and modes, hashes/MAC/AEAD,
+  RSA/ECC/signatures, protocols and key establishment, PKI/Kerberos, side channels, generic cryptanalysis,
+  HSMs and security APIs, smartcards, sensor networks, plus an assignments recap), 226 flashcards,
+  113 quiz questions, 54 exam-style open questions (10 points each, split into sub-questions with short
+  model answers and point rubrics) and a written-only mock exam (50 points / 55 minutes). Its condensed
+  **exam notes** print on about three pages for the open-book exam.
 
 > All exercises are **original problems** written in the style of the official tutorials/worksheets
 > and point to related official material (`cf. Tutorial 2.1`, `cf. Worksheet 3`). No text from the
@@ -51,6 +57,7 @@ Requires Node ≥ 20.
 | **Mock exam** | timed; auto-graded part and written problems self-graded with a rubric; per-topic report and history. Courses can define the exact exam structure (parts, points, penalties, grade scale) |
 | **Exercises** | filter by tutorial or topic / exam question / question type / status; hints, worked solutions, solved/review flags |
 | **Formula sheet** | every formula, searchable, printable |
+| **Exam notes** | condensed per-topic notes (courses that provide them), searchable, choose topics, two-column print layout for open-book exams |
 | **Playground** | the course's visualizations with free parameters (other courses' ones one click away) |
 | **Progress** | accuracy per lecture, mastery per exam question, activity heat-map, exam history |
 | **Settings** | theme, sync code, JSON export/import, reset per course |
@@ -156,5 +163,5 @@ must render and every answer is checked.
 
 ## License
 
-Code: [Apache-2.0](LICENSE). The IV111 and IA174 course content is my own study material based on the
+Code: [Apache-2.0](LICENSE). The course content (IV111, IA174, PV181, PV079) is my own study material based on the
 FI MUNI courses; it is not official course material.

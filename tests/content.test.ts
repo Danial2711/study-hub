@@ -68,6 +68,7 @@ function validateCourse(course: Course): string[] {
     uniq('topic', t.id);
     if (!groups.has(t.examGroup)) errors.push(`topic ${t.id}: unknown exam group ${t.examGroup}`);
     checkTex(`${t.id}.summary`, t.summary, errors);
+    checkTex(`${t.id}.notes`, t.notes, errors);
     for (const s of t.sections) {
       uniq(`section/${t.id}`, s.id);
       checkTex(`${t.id}/${s.id}.body`, s.body, errors);

@@ -158,6 +158,8 @@ export interface Topic {
   sections: Section[];
   flashcards: Flashcard[];
   quiz: QuizQuestion[];
+  /** Condensed, printable summary shown on the "Exam notes" page (e.g. for open-book exams). */
+  notes?: Md;
 }
 
 export interface ScheduleItem {

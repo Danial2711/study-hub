@@ -11,6 +11,7 @@ import { Quiz } from './pages/Quiz';
 import { MockExam } from './pages/MockExam';
 import { Exercises } from './pages/Exercises';
 import { FormulaSheet } from './pages/FormulaSheet';
+import { ExamNotes } from './pages/ExamNotes';
 import { Playground } from './pages/Playground';
 import { Progress } from './pages/Progress';
 
@@ -75,6 +76,7 @@ export function App() {
           <Route path="mock" element={<MockExam />} />
           <Route path="exercises" element={<Exercises />} />
           <Route path="formulas" element={<FormulaSheet />} />
+          <Route path="notes" element={<ExamNotes />} />
           <Route path="playground" element={<Playground />} />
           <Route path="progress" element={<Progress />} />
         </Route>
