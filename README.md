@@ -29,8 +29,10 @@ Courses (all FI MUNI), for example:
   113 quiz questions, 54 exam-style open questions (10 points each, split into sub-questions with short
   model answers and point rubrics), four new attack labs (CBC padding oracle step by step, LFSR period +
   Berlekamp–Massey, Hellman/rainbow tables, ECDSA nonce reuse / leaks) and a written-only mock exam
-  (50 points / 55 minutes). Its condensed
-  **exam notes** print on about three pages for the open-book exam.
+  (50 points / 55 minutes). For the open-book exam it has condensed **exam notes** (4 A4 pages in
+  the compact print) and a separate **diagram sheet**: 44 diagrams (cipher modes, Feistel/AES, hash
+  constructions, HMAC/CMAC/GCM, protocol flows, Kerberos, PKI, TMTO, Merkle/Lamport, padding oracle, …)
+  plus every formula and the reference tables, on 3 pages.
 
 > All exercises are **original problems** written in the style of the official tutorials/worksheets
 > and point to related official material (`cf. Tutorial 2.1`, `cf. Worksheet 3`). No text from the
@@ -59,7 +61,7 @@ Requires Node ≥ 20.
 | **Mock exam** | timed; auto-graded part and written problems self-graded with a rubric; per-topic report and history. Courses can define the exact exam structure (parts, points, penalties, grade scale) |
 | **Exercises** | filter by tutorial or topic / exam question / question type / status; hints, worked solutions, solved/review flags |
 | **Formula sheet** | every formula, searchable, printable |
-| **Exam notes** | condensed per-topic notes (courses that provide them), searchable, choose topics, two-column print layout for open-book exams |
+| **Exam notes** | condensed per-topic notes (courses that provide them), searchable, choose topics; compact (3-column) or readable (2-column) A4 print; optional *Diagrams & formulas* sheet (`Course.printDiagrams`, SVGs in `src/shared/diagrams/`) |
 | **Playground** | the course's visualizations with free parameters (other courses' ones one click away) |
 | **Progress** | accuracy per lecture, mastery per exam question, activity heat-map, exam history |
 | **Settings** | theme, sync code, JSON export/import, reset per course |

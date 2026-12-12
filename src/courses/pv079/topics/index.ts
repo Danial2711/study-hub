@@ -12,5 +12,7 @@ import { l10 } from './l10';
 import { l11 } from './l11';
 import { l12 } from './l12';
 import { asg } from './asg';
+import { NOTES } from '../notes';
 
-export const topics: Topic[] = [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, asg];
+/** Printable notes live in ../notes.ts so the whole exam sheet can be edited in one place. */
+export const topics: Topic[] = [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, asg].map((t) => ({ ...t, notes: NOTES[t.id] }));

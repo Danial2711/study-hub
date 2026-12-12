@@ -1245,21 +1245,100 @@ details.collapse > .collapse-body {
 }
 
 /* printable exam notes */
-.notes-topic { margin-bottom: 18px; }
-.notes-topic h2 { margin: 0 0 6px; font-size: 1.1rem; }
-.notes-body table { font-size: 0.9em; }
-.notes-body h3 { font-size: 0.98rem; margin: 10px 0 4px; }
-.notes-body ul { padding-left: 1.2em; margin: 4px 0; }
+.print-only { display: none; }
+.paper { background: #fff; color: #15171c; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; }
+.paper a { color: inherit; }
+.paper .katex { font-size: 1.02em; }
+.notes-print { font-size: 13px; line-height: 1.4; }
+@media (min-width: 1100px) {
+  .notes-print.d-compact { columns: 3; column-gap: 22px; column-rule: 1px solid #e3e5ee; font-size: 12px; }
+  .notes-print.d-readable { columns: 2; column-gap: 28px; column-rule: 1px solid #e3e5ee; }
+}
+.notes-topic { margin-bottom: 14px; }
+.notes-topic h2 {
+  font-size: 1.04em; margin: 0 0 4px; padding: 2px 7px; border-radius: 3px;
+  background: #24307a; color: #fff; break-after: avoid; break-inside: avoid;
+}
+.notes-topic h2 a { color: #fff; }
+.notes-body h4 {
+  font-size: 0.95em; margin: 7px 0 2px; padding-bottom: 1px; color: #24307a;
+  border-bottom: 1px solid #cdd2ee; break-after: avoid;
+}
+.notes-body p { margin: 2px 0 3px; }
+.notes-body ul, .notes-body ol { margin: 1px 0 3px; padding-left: 1.1em; }
+.notes-body li { margin: 0 0 1px; }
+.paper .md li + li { margin-top: 0; }
+.paper .notes-body ul { list-style: none; padding-left: 0.95em; }
+.paper .notes-body li { position: relative; }
+.paper .notes-body li::before { content: '▸'; position: absolute; left: -0.95em; top: 0; color: #7c86c4; font-size: 0.9em; }
+.notes-body li::marker { color: #7c86c4; }
+.notes-body strong { color: #000; }
+.paper .notes-body table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; font-size: 0.93em; display: table; overflow: visible; }
+.paper .notes-body th, .paper .notes-body td { border: 1px solid #c3c6d3; padding: 1px 4px; text-align: left; vertical-align: top; }
+.paper .notes-body th { background: #eef0fa; font-weight: 700; }
+.paper .notes-body tr:nth-child(even) td { background: #fafbfe; }
+
+/* diagrams & formulas sheet */
+.dg-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+@media (min-width: 900px) {
+  .d-compact .dg-grid { grid-template-columns: repeat(3, 1fr); }
+  .d-readable .dg-grid { grid-template-columns: repeat(2, 1fr); }
+  .d-compact .dg-card.span-2 { grid-column: span 2; }
+  .d-compact .dg-card.span-3, .d-readable .dg-card.span-2, .d-readable .dg-card.span-3 { grid-column: 1 / -1; }
+}
+.dg-card { margin: 0; padding: 6px 8px 5px; border: 1px solid #d4d7e2; border-radius: 6px; background: #fff; color: #15171c; break-inside: avoid; }
+.dg-card figcaption { font-weight: 700; font-size: 12px; margin-bottom: 3px; color: #24307a; }
+.dg { display: block; margin: 0 auto; height: auto; color: #15171c; font-family: inherit; overflow: visible; }
+.dg-note { font-size: 11px; color: #444; margin-top: 2px; }
+.sheet-formulas h2 { font-size: 1.05em; margin: 4px 0; padding: 2px 7px; border-radius: 3px; background: #24307a; color: #fff; }
+.formula-cols { font-size: 12.5px; }
+@media (min-width: 1100px) {
+  .d-compact .formula-cols { columns: 3; column-gap: 22px; }
+  .d-readable .formula-cols { columns: 2; column-gap: 26px; }
+}
+.f-topic { margin-bottom: 6px; }
+.f-topic-title { font-weight: 700; color: #24307a; border-bottom: 1px solid #cdd2ee; }
+.f-row { display: block; padding: 1px 0; }
+.f-name { color: #555; font-size: 0.9em; }
+.f-appendix h4:first-child { margin-top: 4px; }
+
+@page { size: A4; margin: 7mm 7mm 8mm; }
 @media print {
-  .notes-print { columns: 2; column-gap: 14px; font-size: 8.5pt; line-height: 1.25; }
-  .notes-print .notes-topic { break-inside: auto; margin-bottom: 8px; }
-  .notes-print h2 { font-size: 10pt; margin: 4px 0 2px; break-after: avoid; }
-  .notes-print h3 { font-size: 9pt; margin: 4px 0 1px; break-after: avoid; }
-  .notes-print table, .notes-print li { break-inside: avoid; }
-  .notes-print table { font-size: 7.5pt; }
-  .notes-print p { margin: 2px 0; }
-  .notes-print ul { margin: 1px 0; }
-  .notes-print .katex { font-size: 1em; }
+  .print-only { display: block; }
+  .print-title { font-size: 6.5pt; color: #666; border-bottom: 0.4pt solid #999; margin-bottom: 1.5mm; padding-bottom: 0.5mm; }
+  .paper { border: 0; padding: 0; border-radius: 0; }
+  .notes-print, .sheet-print { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .notes-print.d-compact { columns: 3; column-gap: 3.5mm; column-rule: 0.3pt solid #ccc; font-size: 6.7pt; line-height: 1.22; }
+  .notes-print.d-readable { columns: 2; column-gap: 5mm; column-rule: 0.3pt solid #ccc; font-size: 8.2pt; line-height: 1.27; }
+  .notes-print .notes-topic { margin-bottom: 1.6mm; }
+  .notes-print h2 { font-size: 1.1em; margin: 0 0 0.6mm; padding: 0.2mm 1.2mm; }
+  .notes-print .notes-body h4 { margin: 1mm 0 0.3mm; font-size: 1em; }
+  .notes-print .notes-body p { margin: 0.3mm 0; }
+  .notes-print .notes-body ul { margin: 0.2mm 0 0.6mm; padding-left: 0.95em; }
+  .notes-print .notes-body li { margin: 0; break-inside: avoid; }
+  .notes-print .notes-body table { margin: 0.6mm 0 1mm; break-inside: avoid; }
+  .notes-print .notes-body th, .notes-print .notes-body td { padding: 0.1mm 0.6mm; }
+  .sheet-print { font-size: 6.7pt; line-height: 1.22; }
+  .sheet-print.d-readable { font-size: 8pt; }
+  .dg-grid { gap: 1.6mm; margin-bottom: 2mm; }
+  .d-compact .dg-grid { grid-template-columns: repeat(3, 1fr); }
+  .d-readable .dg-grid { grid-template-columns: repeat(2, 1fr); }
+  .d-compact .dg-card.span-2 { grid-column: span 2; }
+  .d-compact .dg-card.span-3, .d-readable .dg-card.span-2, .d-readable .dg-card.span-3 { grid-column: 1 / -1; }
+  .dg-card { padding: 0.8mm 1.2mm 0.6mm; border: 0.4pt solid #aaa; border-radius: 1mm; }
+  .dg-card figcaption { font-size: 7pt; margin-bottom: 0.4mm; }
+  .dg-note { font-size: 6.2pt; margin-top: 0.3mm; line-height: 1.15; }
+  .formula-cols { font-size: inherit; }
+  .d-compact .formula-cols { columns: 3; column-gap: 3.5mm; column-rule: 0.3pt solid #ccc; column-fill: auto; }
+  .d-readable .formula-cols { columns: 2; column-gap: 5mm; }
+  .sheet-formulas h2 { font-size: 1.1em; margin: 0 0 0.8mm; padding: 0.2mm 1.2mm; }
+  .f-topic { margin-bottom: 0.8mm; }
+  .f-row { padding: 0; }
+  .f-appendix h4 { margin: 0.8mm 0 0.3mm; }
+  .f-appendix table { margin: 0.5mm 0 1mm; break-inside: avoid; }
+  .f-appendix th, .f-appendix td { padding: 0.1mm 0.6mm !important; }
+  .f-appendix ul { margin: 0.2mm 0 0.6mm; }
+  .f-appendix li { break-inside: avoid; }
 }
 
 /* exam-importance badges */

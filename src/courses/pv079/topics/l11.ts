@@ -139,11 +139,4 @@ Designers respond with more rounds and S-boxes with low linear and differential 
     { id: 'l11-q8', type: 'mcq', prompt: 'Differential cryptanalysis is a…', options: ['ciphertext-only attack', 'known-plaintext attack', 'chosen-plaintext attack', 'side-channel attack'], answer: 2, explanation: 'Pairs with chosen input differences.' },
     { id: 'l11-q9', type: 'numeric', prompt: 'Memory (log2) of a meet-in-the-middle attack on 2DES?', answer: 56, explanation: 'Store E_K1(P) for all 2^56 keys.' },
   ],
-  notes: md`**Models:** CT-only < known PT < chosen PT (adaptive) < chosen CT (adaptive). Padding oracle = adaptive CCA; linear = KP; differential = CP; Hellman on ciphers = CP (fixed P); slide = KP.
-**Exhaustive:** $T=2^k$, $M=1$, KP; countermeasures: key space, stretching. **Pre-computation:** $M=2^k$, $T=1$, CP; one-off $2^k$.
-**Hellman:** chains key → $E_{key}(P_0)$ → reduce → …; store start and end only; online: iterate until an endpoint matches, rebuild from the start, the predecessor is the key; false alarms. Key→CT is a random function → **merges** (giant component). Multiple tables with different reductions (no cross-merge, but look up all). **Rainbow:** a different reduction per column → merge only in the same column; lookup tries all columns (~$t^2/2$). Defences: **salt**, key strengthening.
-**TMTO:** $TM^2=N^2$; $TM^2D^2=N^2$; quantum $T^{4/3}M^2D^2=N^2$. $N=2^{60}$, $M=2^{40}$ → $T=2^{40}$. Uses: WPA2, MS-CHAPv2, rainbow for password hashes, A5/1. Storage IOPS, endpoint indexing.
-**MITM** (2DES): table $E_{K_1}(P)$, match $D_{K_2}(C)$ → $T=2^{57}$, $M=2^{56}$; not reusable (depends on P). 3DES-2 → $2^{112}$.
-**Linear** (Matsui): biased linear PT/CT/K relations, KP ($2^{43}$ DES). **Differential** (Biham–Shamir, IBM 1974): input differences, CP ($2^{47}$).
-**Slide:** needs cipher $=F^n$ with identical rounds, weak F, known structure. Slid pair $P'=F(P)$, $C'=F(C)$. $2^{b/2}$ KP (birthday), $2^{b/4}$ weak Feistel (sort by halves). **Independent of rounds.** Fix: different rounds (key schedule, constants). KeeLoq.`,
 };

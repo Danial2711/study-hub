@@ -193,16 +193,4 @@ Ephemeral DH (fresh $x,y$ per session, deleted afterwards) gives **perfect forwa
     { id: 'l06-q9', type: 'mcq', prompt: 'Sending a party\'s own challenge back to it in a parallel session is called…', options: ['replay', 'reflection', 'forced delay', 'interleaving'], answer: 1, explanation: 'Reflection; prevented by identities/direction in messages.' },
     { id: 'l06-q10', type: 'mcq', prompt: 'Main goal of password-based protocols like EKE?', options: ['avoid public-key crypto', 'resist offline dictionary attacks on the low-entropy password', 'provide non-repudiation', 'remove the need for nonces'], answer: 1, explanation: 'Only online guessing remains.' },
   ],
-  notes: md`**Protocol** = multi-party algorithm with precise steps for an objective. Authentication = proving key possession (shared key: trust the partner; public key: trust the private-key holder + the key–identity binding).
-**Freshness:** nonce (RNG, interactive; repeats or prediction → replay), timestamp (synced secure clocks; replay in window, **clock change**), sequence number (state, resets).
-**9798-2:** $E_K(t_A,B)$ (replay in window, clock change); $r_B$ / $E_K(r_B,B)$ (repeated or predictable $r_B$); mutual $E_K(r_A,r_B,B)$, $E_K(r_B,r_A)$; MAC variants. **"B" inside → against reflection.** Asymmetric: $h(r),B,P_A(r,B)$ (witness → A is not a decryption oracle); $S_A(r_A,r_B,B)$ ($r_A$ → A never signs chosen data).
-**ZK:** completeness, soundness, zero knowledge (simulatable transcript).
-**Transport** (one creates; $P_B(k)$, KDC; no PFS) vs **agreement** (both contribute; DH; PFS if ephemeral). **Session keys:** less ciphertext per key, limited exposure, no storage of many keys, independence.
-**Shamir 3-pass**: commutative cipher; XOR → XOR of the 3 messages = X; unauthenticated. **Merkle 1979**: no auth → MITM. **Hybrid distribution**: KDC master keys via PKC. AKEP2 (MAC'd nonces, $W=h'_{K'}(r_B)$).
-**Asymmetric transport:** $P_B(S_A(B,k,t_A))$ (message recovery); $P_B(k,t_A),S_A(B,k,t_A)$; $t_A,P_B(A,k),S_A(B,t_A,P_B(A,k))$. **Pivotal envelope: sign, then encrypt.** X.509 2-pass $D_A=(t_A,r_A,B,P_B(k_1))$.
-**DH** $\alpha^x,\alpha^y\to\alpha^{xy}$; **MITM** substitution → fix: sign (STS/TLS), PSK MAC, password (DHEKE) + key confirmation.
-**Attacks:** MITM, replay, reflection, interleaving, oracle, forced delay. **PFS** (long-term leak → past sessions safe); **known-key security** (old session keys → no future keys, no impersonation). **Key authentication** (only the partner can know it) / **confirmation** (the partner has it) / **receipt indication**.
-**Non-repudiation:** origin easy ($S_A(A,B,m)$); receipt hard (B may not reply / claim corruption) → TTP, logistics.
-**COMSET** → R-COMSET (interleaving: A used as an oracle in a parallel run) → RRC/Helsinki ≈ Needham–Schroeder PK ($P_B(K_A,A)$, $P_A(K_A,K_B)$, $P_B(K_B)$; store keys to detect replay).
-**EKE/DHEKE/SPEKE/SRP:** weak password → strong key, no offline dictionary attack, only online guessing; $E_P(V_A)$, $E_P(E_{V_A}(K))$ + challenge–response.`,
 };

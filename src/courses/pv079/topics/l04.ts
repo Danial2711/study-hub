@@ -165,12 +165,4 @@ Also authenticate the metadata (IV, headers) and use **sequence numbers against 
     { id: 'l04-q11', type: 'mcq', prompt: 'Which hash construction is SHA-2 based on?', options: ['sponge', 'Merkle–Damgård', 'Miyaguchi–Preneel with AES', 'tree hashing'], answer: 1, explanation: 'SHA-1/SHA-2/MD5 are MD designs.' },
     { id: 'l04-q12', type: 'mcq', prompt: 'Which CAESAR finalist became the NIST lightweight standard?', options: ['AEGIS', 'Ascon', 'Deoxys-II', 'COLM'], answer: 1, explanation: 'Ascon (2023).' },
   ],
-  notes: md`**Hash**: integrity only (trusted channel); **MAC**: integrity + authenticity (shared key, no non-repudiation); **signature**: + non-repudiation (third party can verify).
-**Properties:** preimage (given $h$ → $x$; cost $2^n$; protects commitments, passwords) · 2nd preimage (given $x$ → $y\ne x$; $2^n$; swapping a signed doc) · collision (any pair; $2^{n/2}$; "two contracts", needed for signatures). CR ⇒ 2nd-PR.
-**Birthday:** $p\approx1-e^{-k^2/2N}$; $k=\sqrt N$ ≈ 40 %, $2\sqrt N$ ≈ 86 %; 50 % at $1.18\sqrt N$. Pick $n$ with $2^{n/2}$ infeasible.
-**MD** (MD5, SHA-1/2): pad + length, $h_i=F(h_{i-1},M_i)$; CR of F ⇒ CR of H. **Length extension** ($H(K\|M)$ broken), collision extension, chosen-prefix (MD5 rogue CA, SHA-1 Shambles $2^{63.4}$). **Sponge** (SHA-3): $b=r+c=1600$, absorb/squeeze, security $c/2$; SHA3-256 $r=1088$, $c=512$; no length extension; XOF (SHAKE). **Miyaguchi–Preneel** $H_i=E_{H_{i-1}}(M_i)\oplus M_i\oplus H_{i-1}$ (Whirlpool).
-**SHA-1** 160 b: 2005 $2^{69}$, SHAttered 2017 $2^{63.1}$. **SHA-2**: 256 (64 rounds, 512-b blocks), 512 (80 rounds, 1024-b blocks). **SHA-3**: diversity + no length extension; Keccak θ ρ π **χ** (non-linear) ι, 24 rounds.
-**MAC:** EUF-CMA; separate keys. CRC inside encryption is not a MAC (linear + malleable). **CBC-MAC**: fixed length, IV=0 only; forgery $\text{MAC}(M_1\|M_2\oplus t_1)=t_2$ → **CMAC** (subkeys $K_1/K_2$). **HMAC** $H((K^+\oplus\text{opad})\|H((K^+\oplus\text{ipad})\|M))$: no length extension, collisions do not directly break it.
-**EtM** (secure; IPsec, TLS-EtM, SSH etm) · **MtE** (padding oracle: Lucky13, POODLE) · **E&M** (leaks equality; old SSH). + sequence numbers vs replay, authenticate IV/headers.
-**AEAD** $(K,N,AD,P)\to(C,T)$: P confidential + integrity, AD integrity only, unique N. GCM (CTR + GHASH; nonce reuse → forgery), ChaCha20-Poly1305, CCM, OCB. TLS 1.3 AEAD-only. CAESAR: Ascon (NIST LWC 2023), AEGIS, OCB, Deoxys-II, COLM.`,
 };

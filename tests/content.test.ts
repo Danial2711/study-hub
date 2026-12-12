@@ -1,3 +1,5 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 /**
  * Content integrity for every registered course (and the template):
  * LaTeX renders, ids are unique, answers are valid, every exam group has material,
@@ -64,6 +66,7 @@ function validateCourse(course: Course): string[] {
   };
   const groups = new Set(course.examGroups.map((g) => g.id));
   const viz = new Set([...Object.keys(SHARED_VIZ), ...Object.keys(course.viz ?? {})]);
+  checkTex('notesAppendix', course.notesAppendix, errors);
   for (const t of course.topics) {
     uniq('topic', t.id);
     if (!groups.has(t.examGroup)) errors.push(`topic ${t.id}: unknown exam group ${t.examGroup}`);
@@ -126,6 +129,23 @@ describe.each(COURSES.map((c) => [c.id, c] as const))('course %s', (_id, manifes
     const course = (await manifest.load()).default;
     expect(course.id).toBe(manifest.id);
     const errors = validateCourse(course);
+    expect(errors).toEqual([]);
+  });
+  it('renders its printable diagrams', async () => {
+    const course = (await manifest.load()).default;
+    if (!course.printDiagrams) return;
+    const ds = await course.printDiagrams();
+    const groups = new Set(course.examGroups.map((g) => g.id));
+    const errors: string[] = [];
+    const seen = new Set<string>();
+    for (const d of ds) {
+      if (seen.has(d.id)) errors.push(`duplicate diagram ${d.id}`);
+      seen.add(d.id);
+      if (d.examGroup && !groups.has(d.examGroup)) errors.push(`diagram ${d.id}: unknown group ${d.examGroup}`);
+      checkTex(`diagram ${d.id}.note`, d.note, errors);
+      const svg = renderToStaticMarkup(createElement(d.component));
+      if (!svg.startsWith('<svg') || svg.includes('NaN')) errors.push(`diagram ${d.id}: bad SVG`);
+    }
     expect(errors).toEqual([]);
   });
   it('has material for every examinable group', async () => {

@@ -106,11 +106,4 @@ Certificates enable key exchange **without real-time contact** with the authorit
     { id: 'l07-q6', type: 'mcq', prompt: 'Kerberos is based on…', options: ['Diffie–Hellman', 'the Needham–Schroeder symmetric-key protocol', 'X.509 two-pass', 'EKE'], answer: 1, explanation: 'With timestamps added (Denning–Sacco fix).' },
     { id: 'l07-q7', type: 'truefalse', prompt: 'In identity-based cryptography no trusted third party is needed.', answer: false, explanation: 'A private key generator links identities to private keys.' },
   ],
-  notes: md`**Distribution:** announcement (forgery) · directory (tampering) · **authority** (online, bottleneck) · **certificates** (CA-signed identity↔key, offline verification).
-**X.509:** serial, issuer, validity, subject, key, extensions, CA signature. **Critical flag**: unknown → **reject**.
-**Reliance:** conservative (invalid unless confirmed) vs liberal (valid unless revoked).
-**CRL:** infrequent (window), costly, **DoS by blocking**, expiry peak (10M × 1 MB/min ≈ 150 GB/s), self-signed roots; delta CRL, segmentation. **OCSP:** good / revoked / unknown; not revoked ≠ good; privacy; stapling.
-**PGP web of trust:** users sign keys, small-world chains, no CA.
-**ISO/IEC 11770:** 1 framework, 2 symmetric, 3 asymmetric, 4 weak secrets, 5 group, 6 derivation. **TTP** off-line (CA) / on-line (KDC) / in-line; trust to keep secrets ≠ trust to certify. **ID-based:** PKG knows all private keys (escrow), unique IDs, revocation hard.
-**Kerberos:** central symmetric TTP, Needham–Schroeder + timestamps. AS → **TGT**; TGS → service tickets. $A\to T: A,B,n_A$; $T\to A: E_{K_{BT}}(k,A,L), E_{K_{AT}}(k,n_A,L,B)$; $A\to B$: ticket, $E_k(A,T_A)$; $B\to A: E_k(T_A)$. Authenticator = freshness + proof of $k$. Weak: clocks, KDC single point of failure, offline password guessing, stolen tickets until expiry.`,
 };

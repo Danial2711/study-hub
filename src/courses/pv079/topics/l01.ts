@@ -187,12 +187,4 @@ Test batteries: **NIST STS** (15 tests), Diehard, TestU01. Testing a cipher desi
     { id: 'l01-q9', type: 'mcq', prompt: 'Main improvement of Fortuna over Yarrow?', options: ['Uses SHA-1 instead of 3DES', 'Has 32 pools and avoids the fragile entropy estimator', 'Is provably secure under factoring', 'Needs no seed'], answer: 1, explanation: 'Fortuna uses pool i in every 2^i-th reseed, so no entropy estimation is needed.' },
     { id: 'l01-q10', type: 'numeric', prompt: 'How many raw bits from a source with 0.5 bits of entropy per bit are (at least) needed to seed a 128-bit key?', answer: 256, explanation: '128 / 0.5 = 256 raw bits, assuming ideal conditioning.' },
   ],
-  notes: md`**Uses:** keys, IV/nonce, salt, challenges. **TRNG**: entropy, but slow, biased, not always present. **PRNG**: deterministic seed expansion. **Hybrid:** TRNG → pool (mix) → (re)seed CSPRNG.
-**Quality** = unpredictability (entropy), uniformity (bias), independence (correlation).
-**Shannon** $H=-\sum p\log_2p$; $p=0.1$: 0.47 bit, min-entropy $-\log_2 \max p$ = 0.15. Estimates depend on block size and usually over-estimate. **Attack cost = entropy, not state size.**
-**Conditioning:** Von Neumann (01→0, 10→1, independent bits), hash, AES. **Never creates entropy.** Pool update $H(\text{Pool}\|\text{rnd})$ (not replace, not XOR).
-**PRNG** = Init/Update/Generate. Attacks: small state (brute force), low-entropy seed (Netscape time+PID, Debian ~15 bits, VM clones), state from outputs (LCG 2–3, LFSR $2n$ bits by BM, MT 624), input-based (hash inputs!), state compromise (reseed).
-**CSPRNG:** unpredictable; **backtracking resistance** (past outputs safe, one-way U); **forward security / prediction resistance** (future outputs safe after reseed). Built from stream cipher / AES-CTR / hash / HMAC / RSA, BBS (provable, slow).
-**Designs:** X9.17: $I=E_K(T)$, $R=E_K(I\oplus V)$, $V'=E_K(R\oplus I)$, no recovery if K leaks. Yarrow: 2 pools + fragile estimator. **Fortuna:** 32 pools, pool $i$ every $2^i$-th reseed, no estimator, AES-CTR. SP 800-90A: Hash/HMAC/CTR-DRBG; **Dual_EC** backdoor ($Q=dP$).
-**Testing:** $H_0$ random; type I = reject good ($\alpha$), type II = accept bad ($\beta$); reject if $P<\alpha$. NIST STS 15 tests, Diehard, TestU01. **Passing ≠ secure.**`,
 };

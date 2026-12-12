@@ -237,6 +237,22 @@ export interface Course {
   exerciseCategories?: ExerciseCategory[];
   /** Name of the official material exercises are grouped by ("Tutorial" by default). Use "topic" to group them by topic. */
   exerciseUnits?: 'tutorial' | 'topic';
+  /** Static diagrams for the printable "Diagrams & formulas" sheet of the Exam notes page (loaded on demand). */
+  printDiagrams?: () => Promise<PrintDiagram[]>;
+  /** Reference tables / extra formulas printed after the diagrams and formulas on that sheet. */
+  notesAppendix?: Md;
+}
+
+/** A static, print-friendly diagram (black on white SVG). */
+export interface PrintDiagram {
+  id: string;
+  title: string;
+  examGroup?: string;
+  /** Width in print columns (1–3). */
+  span?: 1 | 2 | 3;
+  component: ComponentType;
+  /** One-line takeaway printed under the diagram. */
+  note?: Md;
 }
 
 /** Lightweight entry in the course registry; the full course is lazy-loaded. */

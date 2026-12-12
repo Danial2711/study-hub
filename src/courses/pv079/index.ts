@@ -2,6 +2,7 @@ import type { Course } from '../../platform/types';
 import { examGroups, exerciseCategories, schedule, examInfo } from './meta';
 import { topics } from './topics';
 import { exercises } from './exercises';
+import { APPENDIX } from './notes';
 
 const course: Course = {
   id: 'pv079',
@@ -18,6 +19,8 @@ const course: Course = {
   exercises,
   schedule,
   examInfo,
+  printDiagrams: () => import('./diagrams').then((m) => m.printDiagrams),
+  notesAppendix: APPENDIX,
   mockExam: {
     minutes: [55, 90],
     autoPerGroup: 1,
