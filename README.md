@@ -27,7 +27,9 @@ Courses (all FI MUNI), for example:
   RSA/ECC/signatures, protocols and key establishment, PKI/Kerberos, side channels, generic cryptanalysis,
   HSMs and security APIs, smartcards, sensor networks, plus an assignments recap), 226 flashcards,
   113 quiz questions, 54 exam-style open questions (10 points each, split into sub-questions with short
-  model answers and point rubrics) and a written-only mock exam (50 points / 55 minutes). Its condensed
+  model answers and point rubrics), four new attack labs (CBC padding oracle step by step, LFSR period +
+  Berlekamp–Massey, Hellman/rainbow tables, ECDSA nonce reuse / leaks) and a written-only mock exam
+  (50 points / 55 minutes). Its condensed
   **exam notes** print on about three pages for the open-book exam.
 
 > All exercises are **original problems** written in the style of the official tutorials/worksheets

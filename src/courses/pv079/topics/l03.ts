@@ -25,6 +25,7 @@ Advantages: fast, no padding, small hardware, low latency, no error propagation 
     },
     {
       id: 'lfsr',
+      viz: [{ id: 'lfsr' }],
       title: 'LFSRs',
       kind: 'concept',
       importance: 'must',

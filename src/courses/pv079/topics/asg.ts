@@ -51,6 +51,7 @@ With $c=0$ ($r=1600$):
     },
     {
       id: 'ecdsa',
+      viz: [{ id: 'ecdsaNonce', props: { tab: 'partial' } }],
       title: 'Timing leak of ECDSA nonces and lattice attacks (assignment 4)',
       kind: 'concept',
       importance: 'must',
@@ -83,7 +84,7 @@ With $c=0$ ($r=1600$):
       formulas: [
         { id: 'po-byte', name: 'Padding oracle: one plaintext byte', tex: md`C'_{i-1}[j]=C_{i-1}[j]\oplus g\oplus p\ \text{valid}\ \Rightarrow\ P_i[j]=g`, symbols: [{ sym: 'p', meaning: 'the padding value being forced (0x01, 0x02, …)' }, { sym: 'g', meaning: 'guess for the plaintext byte' }], intuition: md`$P'_i[j]=D_K(C_i)[j]\oplus C'_{i-1}[j]=P_i[j]\oplus g\oplus p$, which equals $p$ exactly when $g=P_i[j]$.`, pitfalls: 'For the last byte, a valid answer can also come from an accidental 0x02 0x02 ending; confirm by changing the previous byte.' },
       ],
-      viz: [{ id: 'blockModes' }],
+      viz: [{ id: 'paddingOracle' }],
     },
   ],
   flashcards: [

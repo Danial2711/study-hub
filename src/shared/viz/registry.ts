@@ -13,6 +13,7 @@ const cMac = () => import('./crypto/macs');
 const cPk = () => import('./crypto/publicKey');
 const cEc = () => import('./crypto/ecc');
 const cProto = () => import('./crypto/protocols');
+const cAtt = () => import('./crypto/attacks');
 
 const pick = <M extends Record<string, unknown>>(load: () => Promise<M>, name: keyof M) =>
   lazy(async () => ({ default: (await load())[name] as VizComponent }));
@@ -51,4 +52,8 @@ export const SHARED_VIZ: VizRegistry = {
   ellipticCurve: { title: 'Elliptic curves', component: pick(cEc, 'EllipticCurve') },
   signatureLab: { title: 'Signatures (Schnorr, RSA-FDH)', component: pick(cProto, 'SignatureLab') },
   zkProof: { title: 'Zero-knowledge identification', component: pick(cProto, 'ZkProof') },
+  paddingOracle: { title: 'CBC padding-oracle attack', component: pick(cAtt, 'PaddingOracleLab') },
+  lfsr: { title: 'LFSR & Berlekamp–Massey', component: pick(cAtt, 'LfsrLab') },
+  tmto: { title: 'Hellman & rainbow tables (TMTO)', component: pick(cAtt, 'TmtoLab') },
+  ecdsaNonce: { title: 'ECDSA nonce leaks', component: pick(cAtt, 'EcdsaLab') },
 };

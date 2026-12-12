@@ -11,6 +11,11 @@ import { add, groupOrder, hasse, mul, onCurve, pointOrder, points, type Curve } 
 import { gradeFor, roundRobin, scoreAutoPart } from '../src/platform/exam';
 import { makeRng } from '../src/shared/math/random';
 import type { QuizQuestion } from '../src/platform/types';
+import { makePaddingOracle, paddingOracleAttack, pkcs7Valid } from '../src/shared/math/crypto/paddingOracle';
+import { berlekampMassey, lfsrPeriod, lfsrSequence, PRIMITIVE_TAPS } from '../src/shared/math/crypto/lfsr';
+import { buildTmto, chainPoints, lookupTmto } from '../src/shared/math/crypto/tmto';
+import { bruteForcePartialNonce, ecdsaSign, ecdsaVerify, ECDSA_N, hashToZn, publicKey, recoverFromKnownNonce, recoverFromReuse } from '../src/shared/math/crypto/ecdsa';
+import { pkcs7 } from '../src/shared/math/crypto/bytes';
 
 describe('GF(2^8)', () => {
   it('matches the FIPS-197 worked examples', () => {
@@ -189,3 +194,103 @@ describe('mock exam blueprint helpers', () => {
 });
 
 it('xor helper', () => expect(toHex(xor(fromHex('ff00'), fromHex('0f0f')))).toBe('f00f'));
+
+// ---------------------------------------------------------------- attack labs
+describe('CBC padding oracle', () => {
+  it('validates PKCS#7', () => {
+    expect(pkcs7Valid(pkcs7(utf8('hello'), 16))).toBe(true);
+    expect(pkcs7Valid(new Uint8Array(16).fill(16))).toBe(true);
+    const bad = pkcs7(utf8('hello'), 16);
+    bad[15] = 0;
+    expect(pkcs7Valid(bad)).toBe(false);
+    const bad2 = pkcs7(utf8('hello world!!'), 16); // ends 03 03 03
+    bad2[14] = 2;
+    expect(pkcs7Valid(bad2)).toBe(false);
+  });
+  it('recovers the plaintext without the key, ≤ 256 queries per byte (+1 check)', () => {
+    const E = aesCipher(fromHex('000102030405060708090a0b0c0d0e0f'));
+    const iv = fromHex('f0e0d0c0b0a090807060504030201000');
+    for (const msg of ['Attack at dawn! Bring 3 ladders.', 'x', 'exactly sixteen!']) {
+      const pt = pkcs7(utf8(msg), 16);
+      const cts = cbcEncrypt(E, iv, pt);
+      const oracle = makePaddingOracle(E);
+      const { plaintext, steps } = paddingOracleAttack(oracle, iv, cts);
+      expect(toHex(plaintext)).toBe(toHex(pt));
+      expect(steps.length).toBe(pt.length);
+      expect(oracle.queries).toBeLessThanOrEqual(pt.length * 256 + 2 * cts.length);
+    }
+  });
+});
+
+describe('LFSR and Berlekamp–Massey', () => {
+  it('primitive polynomials give period 2^L − 1', () => {
+    for (const [L, taps] of Object.entries(PRIMITIVE_TAPS)) {
+      const init = [1, ...new Array(+L - 1).fill(0)];
+      expect(lfsrPeriod(taps, init)).toBe(2 ** +L - 1);
+    }
+  });
+  it('non-primitive polynomials give short periods', () => {
+    expect(lfsrPeriod([2, 4], [1, 0, 0, 0])).toBe(6);
+    expect(lfsrPeriod([1, 2, 3, 4], [1, 0, 0, 0])).toBe(5);
+  });
+  it('BM recovers the LFSR from 2L bits and predicts the rest', () => {
+    const rng = makeRng(5);
+    for (const L of [4, 8, 13, 16]) {
+      const taps = PRIMITIVE_TAPS[L];
+      const init = Array.from({ length: L }, () => rng.int(0, 1));
+      init[0] = 1;
+      const s = lfsrSequence(taps, init, 2 * L + 50);
+      const bm = berlekampMassey(s.slice(0, 2 * L));
+      expect(bm.L).toBe(L);
+      expect(bm.taps).toEqual(taps);
+      expect(lfsrSequence(bm.taps, s.slice(0, L), 2 * L + 50)).toEqual(s);
+    }
+  });
+});
+
+describe('time–memory trade-off tables', () => {
+  for (const kind of ['hellman', 'rainbow'] as const) {
+    it(`${kind}: finds keys that lie on a chain`, () => {
+      const b = buildTmto({ bits: 12, m: 64, t: 32, tables: 2, kind, seed: 3 });
+      expect(b.coverage).toBeGreaterThan(0.2);
+      expect(b.coverage).toBeLessThan(1);
+      let ok = 0;
+      for (let i = 0; i < 20; i++) {
+        const tab = i % b.tables.length;
+        const pts = chainPoints(b, tab, b.tables[tab].starts[i]);
+        const k = pts[(i * 7) % b.p.t];
+        const res = lookupTmto(b, b.f(k));
+        expect(res.key).not.toBeNull();
+        expect(b.f(res.key!)).toBe(b.f(k));
+        ok++;
+      }
+      expect(ok).toBe(20);
+    });
+  }
+});
+
+describe('toy ECDSA', () => {
+  const d = 777;
+  const Q = publicKey(d);
+  const h1 = hashToZn('pay Alice 10');
+  const h2 = hashToZn('pay Mallory 1000');
+  it('signs and verifies', () => {
+    const s = ecdsaSign(d, h1, 123)!;
+    expect(ecdsaVerify(Q, h1, s)).toBe(true);
+    expect(ecdsaVerify(Q, h2, s)).toBe(false);
+    expect(ecdsaVerify(Q, h1, { r: s.r, s: (s.s + 1) % ECDSA_N })).toBe(false);
+  });
+  it('nonce reuse and known nonce reveal the key', () => {
+    const s1 = ecdsaSign(d, h1, 321)!;
+    const s2 = ecdsaSign(d, h2, 321)!;
+    expect(recoverFromReuse(h1, s1, h2, s2)).toEqual({ k: 321, d });
+    expect(recoverFromKnownNonce(h1, s1, 321)).toBe(d);
+  });
+  it('a partially leaked nonce is brute-forced', () => {
+    const k = 0b1011001110;
+    const s = ecdsaSign(d, h1, k)!;
+    const res = bruteForcePartialNonce(s, k >> 4, 4);
+    expect(res.k).toBe(k);
+    expect(recoverFromKnownNonce(h1, s, res.k!)).toBe(d);
+  });
+});

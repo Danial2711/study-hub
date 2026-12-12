@@ -144,7 +144,7 @@ Padding destroys the multiplicative structure, randomises the encryption, and ad
 **DSA / DSS:** NIST/NSA, FIPS 186 (1991; now 186-4/186-5), signature-only, based on the **discrete log** (an ElGamal/Schnorr variant), 320-bit signatures with a 160-bit $q$. Original moduli 512–1024 (multiples of 64); later 2048/3072. Smaller and faster to sign than RSA. FIPS 186 also includes RSA and ECDSA.
 
 **(EC)DSA nonce:** $s=k^{-1}(H(m)+xr)\bmod q$. The per-signature nonce $k$ must be **secret, uniform and unique**. A reused $k$ (Sony PS3) gives the private key by simple algebra; even a few biased or leaked bits per signature reveal it via lattice attacks on the hidden number problem (Minerva, TPM-FAIL, assignment 4). Fix: deterministic nonces (RFC 6979) and a constant-time implementation.`,
-      viz: [{ id: 'signatureLab', props: { tab: 'schnorr' } }],
+      viz: [{ id: 'signatureLab', props: { tab: 'schnorr' } }, { id: 'ecdsaNonce', props: { tab: 'reuse' } }],
       formulas: [
         { id: 'dsa-s', name: 'DSA / ECDSA signing equation', tex: md`r=(g^k\bmod p)\bmod q\ \ [\text{ECDSA: }r=([k]G)_x\bmod n],\qquad s=k^{-1}(H(m)+x\,r)\bmod q`, symbols: [{ sym: 'k', meaning: 'secret per-signature nonce' }, { sym: 'x', meaning: 'private key' }], intuition: 'Every signature is one linear equation in the two unknowns k and x.', pitfalls: md`The same $k$ twice: $k=(h_1-h_2)/(s_1-s_2)$, then $x=(sk-h)/r$.` },
       ],

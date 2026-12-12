@@ -118,6 +118,7 @@ Decryption: CBC $P_i=D_K(C_i)\oplus C_{i-1}$; the stream modes CFB, OFB and CTR 
     },
     {
       id: 'padding',
+      viz: [{ id: 'paddingOracle' }],
       title: 'Padding',
       kind: 'concept',
       importance: 'must',

@@ -38,6 +38,7 @@ Countermeasures: a bigger key space; **key stretching** (makes each trial expens
     },
     {
       id: 'hellman',
+      viz: [{ id: 'tmto' }],
       title: 'Hellman tables and rainbow tables',
       kind: 'concept',
       importance: 'must',
