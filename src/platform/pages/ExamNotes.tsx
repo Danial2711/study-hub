@@ -148,7 +148,7 @@ export function ExamNotes() {
                   <div key={t.id} className="f-topic">
                     <div className="f-topic-title">{topicLabel(t)}</div>
                     {fs.map((f) => (
-                      <div key={f.id} className="f-row">
+                      <div key={f.id} className={f.tex.includes('\\begin{aligned}') ? 'f-row f-flow' : 'f-row'}>
                         <span className="f-name">{f.name}</span>{' '}
                         <Tex>{f.tex}</Tex>
                       </div>

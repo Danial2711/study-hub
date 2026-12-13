@@ -1300,6 +1300,10 @@ details.collapse > .collapse-body {
 .f-topic-title { font-weight: 700; color: #24307a; border-bottom: 1px solid #cdd2ee; }
 .f-row { display: block; padding: 1px 0; }
 .f-name { color: #555; font-size: 0.9em; }
+/* multi-line protocol flows: name on its own line, messages indented below, kept together */
+.f-flow { break-inside: avoid; }
+.f-flow > .f-name { display: block; }
+.f-flow > .f-name + span { display: block; padding-left: 0.6em; }
 .f-appendix h4:first-child { margin-top: 4px; }
 
 @page { size: A4; margin: 7mm 7mm 8mm; }
